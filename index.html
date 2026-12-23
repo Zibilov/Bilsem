@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Zihin Atölyesi - BİLSEM Pratik</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3457d5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Zihin Atolyesi">
+<link rel="apple-touch-icon" href="icon-180.png">
+
+<style>
+:root{
+  --bg:#f6f8fc; --card:#ffffff; --ink:#172033; --muted:#6b7280; --line:#e5e7eb;
+  --primary:#3457d5; --primary2:#5b77e8; --good:#16803b; --bad:#c43c3c; --soft:#eef2ff;
+  --shadow:0 14px 40px rgba(25,35,65,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,#eef3ff 0,#f7f9fd 260px,#f7f9fd 100%);color:var(--ink)}
+button{font:inherit}
+.app{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.02em}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--primary),#8b5cf6);display:grid;place-items:center;color:white;font-size:22px;box-shadow:var(--shadow)}
+.pill{font-size:13px;padding:8px 11px;border-radius:999px;background:white;border:1px solid var(--line);color:var(--muted)}
+.card{background:var(--card);border:1px solid rgba(229,231,235,.9);border-radius:24px;box-shadow:var(--shadow);padding:24px}
+.hero{padding:30px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.03;letter-spacing:-.04em;margin:0 0 12px}
+.lead{font-size:17px;line-height:1.6;color:#4b5563;max-width:760px;margin:0 0 22px}
+.notice{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border:1px solid #dbe2ff;background:#f6f8ff;border-radius:16px;color:#3b4a75;line-height:1.45;font-size:14px;margin:18px 0}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.mode{border:1px solid var(--line);background:white;border-radius:18px;padding:18px;text-align:left;cursor:pointer;transition:.18s;min-height:130px}
+.mode:hover{transform:translateY(-2px);border-color:#b8c5ff;box-shadow:0 8px 22px rgba(52,87,213,.10)}
+.mode strong{display:block;font-size:20px;margin-bottom:5px}.mode span{color:var(--muted);font-size:14px;line-height:1.4}
+.mode.primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:white;border:none}.mode.primary span{color:#eef2ff}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.feature{background:#fbfcff;border:1px solid var(--line);border-radius:16px;padding:12px;font-size:13px;color:#4b5563}.feature b{display:block;color:var(--ink);margin-bottom:3px}
+.hidden{display:none!important}
+.exam-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.progress-wrap{flex:1}.progress-meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-bottom:7px}.bar{height:10px;border-radius:999px;background:#e9edf6;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--primary),#8b5cf6);transition:width .25s}
+.quit{border:1px solid var(--line);background:white;color:#4b5563;border-radius:12px;padding:9px 12px;cursor:pointer}
+.question-card{padding:22px}.q-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.category{background:var(--soft);color:#3c4fa0;padding:7px 10px;border-radius:999px;font-size:13px;font-weight:700}.qnum{color:var(--muted);font-size:13px}.prompt{font-size:clamp(20px,3.6vw,28px);line-height:1.28;letter-spacing:-.02em;font-weight:800;margin:8px 0 18px;text-align:center}.stimulus{min-height:220px;display:flex;align-items:center;justify-content:center;padding:8px 0 18px}.stimulus-inner{width:100%;display:flex;align-items:center;justify-content:center}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.option{min-height:104px;border:2px solid #e6e8ef;background:white;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;cursor:pointer;transition:.15s;position:relative}.option:hover{border-color:#b4c2ff;background:#fbfcff}.option.disabled{cursor:default}.option.correct{border-color:#3dad64;background:#f1fbf4}.option.wrong{border-color:#e07a7a;background:#fff4f4}.badge{position:absolute;top:8px;left:10px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#f0f2f7;color:#596275;font-weight:800;font-size:12px}.feedback{margin-top:14px;border-radius:15px;padding:13px 15px;font-size:14px;line-height:1.45}.feedback.good{background:#effaf2;color:#176b34;border:1px solid #ccebd5}.feedback.bad{background:#fff4f4;color:#9b3030;border:1px solid #f0caca}.actions{display:flex;justify-content:flex-end;margin-top:16px}.next{border:0;background:var(--primary);color:white;font-weight:800;border-radius:14px;padding:13px 20px;cursor:pointer;box-shadow:0 8px 18px rgba(52,87,213,.22)}
+.shape-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.shape-card{width:104px;height:104px;border:2px solid #e7eaf1;border-radius:18px;background:white;display:grid;place-items:center}.seq-card{width:92px;height:92px;border:2px solid #e7eaf1;border-radius:16px;background:white;display:grid;place-items:center}.arrow-step{font-size:26px;color:#76809a;font-weight:900}.memory-wrap{text-align:center}.memory-title{font-size:15px;color:var(--muted);margin-bottom:10px}.memory-count{font-size:13px;color:#536079;margin-top:12px}.memory-shield{min-height:190px;display:grid;place-items:center;background:#f7f8fc;border:2px dashed #d8deeb;border-radius:20px;width:min(640px,100%);margin:auto}.memory-shield .big{font-size:44px}.grid-3{display:grid;grid-template-columns:repeat(3,92px);grid-template-rows:repeat(3,92px);gap:7px;padding:9px;background:#f2f4f8;border-radius:18px}.grid-cell{background:white;border:1px solid #dce1ea;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:28px}.grid-cell.missing{background:#eef2ff;color:#5266c5;border-style:dashed}.number-seq{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}.num-chip{width:72px;height:72px;border-radius:16px;background:white;border:2px solid #e1e5ed;display:grid;place-items:center;font-size:26px;font-weight:900}.num-chip.q{background:#eef2ff;color:#4056bd;border-style:dashed}.analogy{display:grid;grid-template-columns:auto auto auto auto;gap:13px;align-items:center;justify-content:center}.analogy .mark{font-size:28px;font-weight:900;color:#737e98}.path-box{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap}.path-grid{display:grid;grid-template-columns:repeat(4,46px);grid-template-rows:repeat(4,46px);gap:4px;padding:7px;border-radius:16px;background:#eef1f6}.path-cell{border-radius:8px;background:white;border:1px solid #dce1ea;display:grid;place-items:center;font-size:18px}.path-cell.start{background:#fff4cf;border-color:#f1c84b;font-weight:900}.moves{font-size:31px;letter-spacing:8px;line-height:1.5;text-align:center}.small-grid{display:grid;grid-template-columns:repeat(4,18px);grid-template-rows:repeat(4,18px);gap:2px;padding:4px;background:#eef1f6;border-radius:8px}.small-grid i{display:block;border-radius:4px;background:white;border:1px solid #dce1ea}.small-grid i.end{background:#3457d5;border-color:#3457d5}.result-card{text-align:center;padding:30px}.score-ring{width:148px;height:148px;border-radius:50%;margin:10px auto 16px;display:grid;place-items:center;background:conic-gradient(var(--primary) var(--deg),#e7eaf2 0);position:relative}.score-ring:after{content:"";position:absolute;inset:13px;border-radius:50%;background:white}.score-ring .inside{position:relative;z-index:1}.score-ring strong{display:block;font-size:38px;letter-spacing:-.05em}.score-ring span{font-size:12px;color:var(--muted)}.result-title{font-size:28px;font-weight:900;margin:8px 0}.result-sub{color:var(--muted);margin-bottom:20px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:left;margin-top:20px}.stat{border:1px solid var(--line);border-radius:15px;padding:12px 14px}.stat-head{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}.mini-bar{height:7px;border-radius:999px;background:#eceff5;overflow:hidden}.mini-bar>div{height:100%;background:var(--primary)}.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}.secondary{border:1px solid var(--line);background:white;color:var(--ink);font-weight:750;border-radius:14px;padding:12px 16px;cursor:pointer}.primary-btn{border:0;background:var(--primary);color:white;font-weight:800;border-radius:14px;padding:12px 16px;cursor:pointer}.footer-note{font-size:12px;line-height:1.5;color:#7a8294;text-align:center;margin-top:16px}.review-item{text-align:left;border:1px solid var(--line);border-radius:15px;padding:14px;margin-top:10px}.review-item b{display:block;margin-bottom:4px}.review-item span{color:var(--muted);font-size:13px}.score-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px auto 4px;max-width:620px}.score-box{border:1px solid var(--line);border-radius:16px;padding:13px 10px;background:#fff}.score-box strong{display:block;font-size:25px;line-height:1.1}.score-box span{font-size:12px;color:var(--muted)}.score-box.good strong{color:var(--good)}.score-box.bad strong{color:var(--bad)}.review-heading{text-align:left;margin:28px 0 10px}.review-question{border:1px solid var(--line);border-radius:16px;margin-top:10px;background:#fff;overflow:hidden;text-align:left}.review-question summary{cursor:pointer;padding:14px 16px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}.review-question summary::-webkit-details-marker{display:none}.review-question summary:after{content:"⌄";font-size:20px;color:var(--muted)}.review-question[open] summary:after{transform:rotate(180deg)}.review-body{border-top:1px solid var(--line);padding:16px}.review-prompt{font-size:18px;font-weight:850;text-align:center;margin:4px 0 12px}.review-stimulus{min-height:130px;display:flex;align-items:center;justify-content:center;padding:8px 0 14px}.review-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.review-options .option{min-height:84px;pointer-events:none}.review-legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 0;font-size:12px;color:var(--muted)}.legend-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}.legend-dot.good{background:#3dad64}.legend-dot.bad{background:#e07a7a}.review-explanation{margin-top:12px;padding:11px 13px;border-radius:12px;background:#f7f8fc;color:#4b5563;font-size:13px;line-height:1.45}.retry-banner{margin:0 0 14px;border:1px solid #dbe2ff;background:#f7f9ff;border-radius:14px;padding:10px 13px;font-size:13px;color:#3b4a75;text-align:center}
+
+.paper-flow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.fold-step{padding:10px 12px;border-radius:14px;background:#f7f8fc;border:1px solid #dfe4ee;font-size:13px;font-weight:750;color:#4d5872;text-align:center}.paper-grid{display:grid;gap:3px;padding:7px;background:#eef1f6;border:2px solid #cfd6e4;border-radius:10px}.paper-grid i{display:block;width:28px;height:28px;background:#fff;border:1px solid #d9dee8;border-radius:4px;position:relative}.paper-grid i.hole:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#e05252;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}.paper-option{display:grid;grid-template-columns:repeat(4,22px);grid-template-rows:repeat(4,22px);gap:2px;padding:5px;background:#eef1f6;border-radius:8px}.paper-option i{display:block;background:#fff;border:1px solid #d9dee8;border-radius:3px;position:relative}.paper-option i.hole:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#25314a;left:50%;top:50%;transform:translate(-50%,-50%)}
+.cube-wrap{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}.cube-note{font-size:13px;color:#6b7280;max-width:220px;line-height:1.45}.occ-grid{display:grid;grid-template-columns:repeat(3,24px);grid-template-rows:repeat(3,24px);gap:3px;padding:6px;background:#eef1f6;border-radius:9px}.occ-grid i{display:block;background:#fff;border:1px solid #d9dee8;border-radius:4px}.occ-grid i.on{background:#4056bd;border-color:#4056bd}.hidden-shape-wrap{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}.target-box{padding:10px;border:2px solid #e0e5ef;border-radius:14px;background:#fff;text-align:center}.target-box small{display:block;color:#6b7280;margin-bottom:4px}.composite-box{padding:8px;border:2px solid #e0e5ef;border-radius:14px;background:#fff}.shadow-card{width:112px;height:112px;display:grid;place-items:center;border:2px solid #e4e7ee;border-radius:18px;background:#fbfcff}.matrix-note{font-size:12px;color:#6b7280;text-align:center;margin-top:8px}.skill-summary{margin:18px 0 4px;text-align:left;border:1px solid #dbe2ff;background:#f7f9ff;border-radius:16px;padding:14px 16px;line-height:1.45}.skill-summary b{color:#243b8e}.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.skill-chip{background:#fff;border:1px solid #e1e6f2;border-radius:12px;padding:9px 11px;font-size:13px;display:flex;justify-content:space-between;gap:8px}.skill-chip span:last-child{font-weight:850}
+
+@media(max-width:720px){.score-breakdown{grid-template-columns:repeat(3,1fr)}.review-options{grid-template-columns:1fr}.mode-grid{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}.card,.hero{padding:18px}.options{grid-template-columns:1fr}.option{min-height:88px}.shape-card{width:88px;height:88px}.seq-card{width:68px;height:68px}.grid-3{grid-template-columns:repeat(3,72px);grid-template-rows:repeat(3,72px)}.analogy{gap:5px}.analogy .shape-card{width:70px;height:70px}.analogy .mark{font-size:20px}.stats{grid-template-columns:1fr}.skill-grid{grid-template-columns:1fr}.topbar .pill{display:none}.paper-grid i{width:24px;height:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><div class="logo">✦</div><div>Zihin Atölyesi</div></div>
+    <div class="pill">V3 • 2. sınıf • 200 özgün soru</div>
+  </div>
+
+  <section id="home" class="card hero">
+    <h1>Görsel akıl yürütme ve dikkat pratiği</h1>
+    <p class="lead">Görsel hafıza, şekil döndürme, simetri, örüntü, parça-bütün ve sayı ilişkilerine ek olarak kâğıt katlama-delme, küp sayma, üstten görünüm, gizli şekil, gölge eşleştirme ve 3×3 matris sorularını içeren dokunmatik ekran dostu bir çalışma.</p>
+    <div class="notice"><div>ℹ️</div><div><b>Not:</b> Bu uygulama resmî MEB/BİLSEM sınavı değildir ve gerçek sınav sorularını içermez. Benzer bilişsel becerileri çalıştırmak için özgün olarak üretilmiştir.</div></div>
+    <div class="mode-grid">
+      <button class="mode" data-count="20"><strong>20 soru</strong><span>Kısa günlük çalışma. Yaklaşık 10–15 dakika.</span></button>
+      <button class="mode" data-count="50"><strong>50 soru</strong><span>Daha dengeli karma deneme ve kategori sonucu.</span></button>
+      <button class="mode primary" data-count="200"><strong>200 soru</strong><span>Tüm soru bankasını karışık sırayla çöz.</span></button>
+    </div>
+    <div class="features">
+      <div class="feature"><b>Görsel Hafıza</b>Şekilleri kısa süre gör, sonra hatırla.</div>
+      <div class="feature"><b>Uzamsal Düşünme</b>Döndürme, katlama, küp ve yön soruları.</div>
+      <div class="feature"><b>Görsel Ayırt Etme</b>Gizli şekil ve gölge eşleştirme.</div>
+      <div class="feature"><b>İleri Mantık</b>3×3 matris, örüntü ve analoji.</div>
+    </div>
+    <div class="footer-note">Sorular her yeni başlangıçta farklılaşır. 20 ve 50 soruluk modlarda soru türleri dengeli dağıtılır; tam banka 200 sorudur.</div>
+  </section>
+
+  <section id="exam" class="hidden">
+    <div class="exam-head">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progressText">Soru 1 / 20</span><span id="scoreText">Doğru: 0</span></div>
+        <div class="bar"><div id="barFill"></div></div>
+      </div>
+      <button id="quitBtn" class="quit">Çık</button>
+    </div>
+    <div class="card question-card">
+      <div class="q-top"><span id="category" class="category"></span><span id="qnum" class="qnum"></span></div>
+      <div id="prompt" class="prompt"></div>
+      <div id="stimulus" class="stimulus"><div class="stimulus-inner"></div></div>
+      <div id="options" class="options"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <div id="actions" class="actions hidden"><button id="nextBtn" class="next">Sonraki →</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="card result-card hidden">
+    <div id="scoreRing" class="score-ring" style="--deg:0deg"><div class="inside"><strong id="scorePct">0%</strong><span>başarı</span></div></div>
+    <div id="resultTitle" class="result-title">Sonuç</div>
+    <div id="resultSub" class="result-sub"></div>
+    <div class="score-breakdown"><div class="score-box"><strong id="scoreRaw">0/0</strong><span>Puan</span></div><div class="score-box good"><strong id="correctRaw">0</strong><span>Doğru</span></div><div class="score-box bad"><strong id="wrongRaw">0</strong><span>Yanlış</span></div></div>
+    <div id="skillSummary" class="skill-summary"></div>
+    <div id="stats" class="stats"></div>
+    <div id="review" class="hidden"></div>
+    <div class="result-actions">
+      <button id="reviewBtn" class="secondary">Yanlışları incele</button>
+      <button id="retryBtn" class="secondary">Yanlışları tekrar çöz</button>
+      <button id="homeBtn" class="primary-btn">Ana ekrana dön</button>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  'use strict';
+
+  // --------------------------
+  // Yardımcılar ve çizimler
+  // --------------------------
+  let seed = (Date.now() ^ 0x9e3779b9) >>> 0;
+  function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  const ri=(a,b)=>Math.floor(rnd()*(b-a+1))+a;
+  const pick=a=>a[Math.floor(rnd()*a.length)];
+  function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  const COLORS=['#3457d5','#ef7d32','#23a36d','#8b5cf6','#e05252','#0e9aa7'];
+  const BASIC=['circle','square','triangle','diamond','star','hexagon'];
+  const DIR=['arrow','flag','L','hook'];
+  const letters=['A','B','C','D'];
+
+  function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+  function shapeBody(type,color){
+    const stroke='#25314a';
+    switch(type){
+      case 'circle': return `<circle cx="50" cy="50" r="28" fill="${color}" stroke="${stroke}" stroke-width="3"/>`;
+      case 'square': return `<rect x="24" y="24" width="52" height="52" rx="7" fill="${color}" stroke="${stroke}" stroke-width="3"/>`;
+      case 'triangle': return `<polygon points="50,18 82,76 18,76" fill="${color}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
+      case 'diamond': return `<polygon points="50,16 84,50 50,84 16,50" fill="${color}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
+      case 'hexagon': return `<polygon points="30,18 70,18 88,50 70,82 30,82 12,50" fill="${color}" stroke="${stroke}" stroke-width="3"/>`;
+      case 'star': return `<polygon points="50,12 60,38 88,38 66,55 74,83 50,67 26,83 34,55 12,38 40,38" fill="${color}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
+      case 'arrow': return `<polygon points="16,41 56,41 56,25 86,50 56,75 56,59 16,59" fill="${color}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
+      case 'flag': return `<path d="M28 18 V82 M30 22 H72 L62 38 L72 54 H30 Z" fill="${color}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+      case 'L': return `<path d="M25 18 H45 V60 H78 V80 H25 Z" fill="${color}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
+      case 'hook': return `<path d="M22 22 H66 V43 H45 V63 H78 V82 H24 V43 H22 Z" fill="${color}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
+      default:return '';
+    }
+  }
+  function shapeSvg(spec,size=82){
+    const angle=spec.angle||0, fx=spec.flipX?-1:1, fy=spec.flipY?-1:1;
+    const dot=spec.dot?`<circle cx="${spec.dot.x}" cy="${spec.dot.y}" r="5" fill="#111827" stroke="#fff" stroke-width="2"/>`:'';
+    return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50) rotate(${angle}) scale(${fx} ${fy}) translate(-50 -50)">${shapeBody(spec.type,spec.color)}${dot}</g></svg>`;
+  }
+  function cardShape(spec,cls='shape-card',size=80){return `<div class="${cls}">${shapeSvg(spec,size)}</div>`;}
+  function sameSpec(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+  function uniqueSpecs(arr){const out=[];for(const x of arr){if(!out.some(y=>sameSpec(x,y)))out.push(x);}return out;}
+  function shuffledOptions(correct,distractors){
+    let opts=uniqueSpecs([correct,...distractors]).slice(0,4);
+    while(opts.length<4){opts.push({type:pick(BASIC),color:pick(COLORS),angle:pick([0,90,180,270])});opts=uniqueSpecs(opts);}
+    shuffle(opts);return {options:opts,answer:opts.findIndex(o=>sameSpec(o,correct))};
+  }
+  function textOptions(correct,distractors){let opts=[correct,...distractors].filter((v,i,a)=>a.indexOf(v)===i).slice(0,4);while(opts.length<4)opts.push(String(ri(1,40)));shuffle(opts);return{options:opts,answer:opts.indexOf(correct)};}
+
+  // --------------------------
+  // 200 soruluk özgün banka
+  // --------------------------
+  function makeMemory(i){
+    const len=4, seq=[];
+    for(let k=0;k<len;k++)seq.push({type:pick(BASIC),color:pick(COLORS),angle:0});
+    const askIndex=ri(1,len)-1, correct=clone(seq[askIndex]);
+    const distractors=[
+      {...correct,color:pick(COLORS.filter(c=>c!==correct.color))},
+      {...correct,type:pick(BASIC.filter(t=>t!==correct.type))},
+      clone(seq[(askIndex+2)%len])
+    ];
+    const o=shuffledOptions(correct,distractors);
+    return {id:`M${i}`,category:'Görsel Hafıza',type:'memory',prompt:`Az önce ${askIndex+1}. sırada ne vardı?`,seq,options:o.options,answer:o.answer,explanation:`Dizinin ${askIndex+1}. sırasındaki şekli hatırlaman gerekiyordu.`,memoryMs:4200};
+  }
+  function makeRotation(i){
+    const turn=pick([90,180,270]), start=pick([0,90,180,270]), spec={type:pick(DIR),color:pick(COLORS),angle:start};
+    const target={...spec,angle:(start+turn)%360};
+    const distractors=[{...spec,angle:(start-turn+360)%360},{...spec,angle:(start+180)%360},{...spec,angle:start}];
+    const o=shuffledOptions(target,distractors);
+    const turnText=turn===90?'90° saat yönünde':turn===180?'180°':'270° saat yönünde';
+    return {id:`R${i}`,category:'Şekil Döndürme',type:'rotation',prompt:`Bu şekil ${turnText} döndürülürse hangisi olur?`,spec,turn,options:o.options,answer:o.answer,explanation:`Şekli ${turnText} döndürdüğümüzde doğru yön bu olur.`};
+  }
+  function makeSymmetry(i){
+    const axis=pick(['vertical','horizontal']);
+    const spec={type:pick(['flag','L','hook','triangle']),color:pick(COLORS),angle:pick([0,90]),dot:{x:ri(32,68),y:ri(30,70)}};
+    const target={...clone(spec),flipX:axis==='vertical',flipY:axis==='horizontal'};
+    const distractors=[clone(spec),{...clone(spec),flipX:axis!=='vertical',flipY:axis!=='horizontal'},{...clone(spec),angle:(spec.angle+180)%360}];
+    const o=shuffledOptions(target,distractors);
+    return {id:`S${i}`,category:'Ayna & Simetri',type:'symmetry',prompt:`Şeklin ${axis==='vertical'?'dikey':'yatay'} aynadaki görüntüsü hangisidir?`,spec,axis,options:o.options,answer:o.answer,explanation:`Ayna görüntüsünde şekil ${axis==='vertical'?'sağ-sol':'yukarı-aşağı'} yönünde ters çevrilir.`};
+  }
+  function makePattern(i){
+    const mode=pick(['rotation','color','shape']); let seq=[],correct,distractors;
+    if(mode==='rotation'){
+      const type=pick(DIR),color=pick(COLORS),start=pick([0,90,180,270]),step=pick([90,180]);
+      for(let k=0;k<4;k++)seq.push({type,color,angle:(start+k*step)%360});
+      correct={type,color,angle:(start+4*step)%360};
+      distractors=[{...correct,angle:(correct.angle+90)%360},{...correct,angle:(correct.angle+180)%360},{...correct,angle:(correct.angle+270)%360}];
+    }else if(mode==='color'){
+      const type=pick(BASIC),a=pick(COLORS),b=pick(COLORS.filter(c=>c!==a));
+      seq=[0,1,0,1].map(x=>({type,color:x?a:b,angle:0})); correct={type,color:b,angle:0};
+      distractors=[{type,color:a,angle:0},{type:pick(BASIC.filter(t=>t!==type)),color:b,angle:0},{type,color:pick(COLORS.filter(c=>c!==a&&c!==b)),angle:0}];
+    }else{
+      const a=pick(BASIC),b=pick(BASIC.filter(t=>t!==a)),color=pick(COLORS);
+      seq=[0,1,0,1].map(x=>({type:x?b:a,color,angle:0})); correct={type:a,color,angle:0};
+      distractors=[{type:b,color,angle:0},{type:pick(BASIC.filter(t=>t!==a&&t!==b)),color,angle:0},{type:a,color:pick(COLORS.filter(c=>c!==color)),angle:0}];
+    }
+    const o=shuffledOptions(correct,distractors);
+    return {id:`P${i}`,category:'Görsel Örüntü',type:'pattern',prompt:'Örüntüyü devam ettiren şekil hangisidir?',seq,options:o.options,answer:o.answer,explanation:'Şekillerde tekrar eden renk, biçim veya dönüş yönü kuralını sürdürmek gerekiyordu.'};
+  }
+  function makeCompletion(i){
+    const a={type:pick(BASIC),color:pick(COLORS),angle:0};
+    const b={type:pick(BASIC.filter(t=>t!==a.type)),color:pick(COLORS.filter(c=>c!==a.color)),angle:0};
+    const grid=[a,b,b,null]; const correct=clone(a);
+    const distractors=[clone(b),{...a,color:b.color},{...b,color:a.color}];
+    const o=shuffledOptions(correct,distractors);
+    return {id:`C${i}`,category:'Eksik Parça',type:'completion',prompt:'Kuralı bozmadan soru işaretinin yerine hangisi gelmelidir?',grid,options:o.options,answer:o.answer,explanation:'Bu düzende çapraz köşelerde aynı şekil bulunuyor; eksik köşe sol üst ile aynı olmalıydı.'};
+  }
+  function makeNumber(i){
+    const mode=pick(['add','alternate','grow']);let seq=[],next;
+    if(mode==='add'){
+      const start=ri(1,12),step=ri(2,6);seq=[0,1,2,3,4].map(k=>start+k*step);next=start+5*step;
+    }else if(mode==='alternate'){
+      const start=ri(3,12),a=ri(2,4),b=ri(1,3);seq=[start];for(let k=0;k<4;k++)seq.push(seq.at(-1)+(k%2===0?a:b));next=seq.at(-1)+a;
+    }else{
+      const start=ri(1,5);seq=[start];let step=1;for(let k=0;k<4;k++){seq.push(seq.at(-1)+step);step++;}next=seq.at(-1)+step;
+    }
+    const distractors=[next+1,next-1,next+ri(2,4)].map(String);const o=textOptions(String(next),distractors);
+    return {id:`N${i}`,category:'Sayı Örüntüsü',type:'number',prompt:'Sayı dizisini devam ettiren sayı hangisidir?',seq,options:o.options,answer:o.answer,explanation:'Sayılar arasındaki artış kuralını bulup bir sonraki sayıya uygulamak gerekiyordu.'};
+  }
+  function makeAnalogy(i){
+    const transform=pick(['rotate','color','mirror']);
+    let A={type:pick(DIR),color:pick(COLORS),angle:pick([0,90,180,270])},B,C,target,distractors;
+    if(transform==='rotate'){
+      const step=pick([90,180,270]);B={...A,angle:(A.angle+step)%360};C={type:pick(DIR),color:pick(COLORS),angle:pick([0,90,180,270])};target={...C,angle:(C.angle+step)%360};
+      distractors=[{...C,angle:(C.angle-step+360)%360},{...C,angle:(C.angle+180)%360},clone(C)];
+    }else if(transform==='color'){
+      const newColor=pick(COLORS.filter(c=>c!==A.color));B={...A,color:newColor};C={type:pick(DIR),color:A.color,angle:pick([0,90,180,270])};target={...C,color:newColor};
+      distractors=[clone(C),{...C,color:pick(COLORS.filter(c=>c!==newColor&&c!==A.color))},{...C,angle:(C.angle+90)%360,color:newColor}];
+    }else{
+      B={...A,flipX:true};C={type:pick(DIR),color:pick(COLORS),angle:pick([0,90])};target={...C,flipX:true};
+      distractors=[clone(C),{...C,flipY:true},{...C,angle:(C.angle+180)%360}];
+    }
+    const o=shuffledOptions(target,distractors);
+    return {id:`A${i}`,category:'Görsel Analoji',type:'analogy',prompt:'İlk iki şekil arasındaki kuralı üçüncü şekle uygula. Hangisi gelmelidir?',A,B,C,options:o.options,answer:o.answer,explanation:'İlk şekilden ikinci şekle yapılan değişikliği üçüncü şekle de uygulamak gerekiyordu.'};
+  }
+  function makeSpatial(i){
+    let r=ri(0,3),c=ri(0,3),start={r,c};const moves=[];const dirs=[{k:'→',dr:0,dc:1},{k:'←',dr:0,dc:-1},{k:'↑',dr:-1,dc:0},{k:'↓',dr:1,dc:0}];
+    for(let k=0;k<ri(4,6);k++){
+      const valid=dirs.filter(d=>r+d.dr>=0&&r+d.dr<4&&c+d.dc>=0&&c+d.dc<4),d=pick(valid);moves.push(d.k);r+=d.dr;c+=d.dc;
+    }
+    const end={r,c};let poss=[end];
+    while(poss.length<4){const p={r:ri(0,3),c:ri(0,3)};if(!poss.some(x=>x.r===p.r&&x.c===p.c))poss.push(p)}
+    shuffle(poss);const answer=poss.findIndex(p=>p.r===end.r&&p.c===end.c);
+    return {id:`U${i}`,category:'Uzamsal Yön',type:'spatial',prompt:'Sarı kareden başlayıp okları sırayla uygularsan hangi karede bitersin?',start,moves,options:poss,answer,explanation:'Okları soldan sağa sırayla uygulayıp son konumu bulmak gerekiyordu.'};
+  }
+
+
+  // --------------------------
+  // V2 yeni soru türleri
+  // --------------------------
+  function cellKey(r,c){return `${r},${c}`;}
+  function uniqueCells(cells){const seen=new Set();return cells.filter(p=>{const k=cellKey(p.r,p.c);if(seen.has(k))return false;seen.add(k);return true;});}
+  function paperPattern(cells,cls='paper-option'){
+    const set=new Set(cells.map(p=>cellKey(p.r,p.c)));
+    return `<div class="${cls}">${Array.from({length:16},(_,k)=>{const r=Math.floor(k/4),c=k%4;return `<i class="${set.has(cellKey(r,c))?'hole':''}"></i>`}).join('')}</div>`;
+  }
+  function foldedPaper(rows,cols,punch){
+    return `<div class="paper-grid" style="grid-template-columns:repeat(${cols},28px);grid-template-rows:repeat(${rows},28px)">${Array.from({length:rows*cols},(_,k)=>{const r=Math.floor(k/cols),c=k%cols;return `<i class="${r===punch.r&&c===punch.c?'hole':''}"></i>`}).join('')}</div>`;
+  }
+  function makePaperFold(i){
+    const both=rnd()<0.62, first=pick(['vertical','horizontal']), folds=both?[first,first==='vertical'?'horizontal':'vertical']:[first];
+    const rows=folds.includes('horizontal')?2:4, cols=folds.includes('vertical')?2:4;
+    const punch={r:ri(0,rows-1),c:ri(0,cols-1)};
+    let cells=[{...punch}];
+    if(folds.includes('vertical')) cells=uniqueCells([...cells,...cells.map(p=>({r:p.r,c:3-p.c}))]);
+    if(folds.includes('horizontal')) cells=uniqueCells([...cells,...cells.map(p=>({r:3-p.r,c:p.c}))]);
+    const correct=cells.sort((a,b)=>a.r-b.r||a.c-b.c);
+    const wrong1=correct.slice(0,Math.max(1,correct.length-1));
+    const wrong2=uniqueCells(correct.map(p=>({r:p.c,c:p.r}))).sort((a,b)=>a.r-b.r||a.c-b.c);
+    const wrong3=uniqueCells(correct.map(p=>({r:p.r,c:3-p.c}))).sort((a,b)=>a.r-b.r||a.c-b.c);
+    let opts=[correct,wrong1,wrong2,wrong3];
+    const sig=a=>a.map(p=>cellKey(p.r,p.c)).sort().join('|');
+    const uniq=[];for(const o of opts){if(!uniq.some(x=>sig(x)===sig(o)))uniq.push(o)}
+    while(uniq.length<4){let cand=[];for(let k=0;k<correct.length;k++)cand.push({r:ri(0,3),c:ri(0,3)});cand=uniqueCells(cand);if(cand.length&& !uniq.some(x=>sig(x)===sig(cand)))uniq.push(cand)}
+    shuffle(uniq); const answer=uniq.findIndex(o=>sig(o)===sig(correct));
+    const foldText=folds.map(f=>f==='vertical'?'Sağ yarıyı sola katla':'Alt yarıyı üste katla');
+    return {id:`K${i}`,category:'Kâğıt Katlama',type:'paper',prompt:'Kâğıt belirtilen şekilde katlanıp kırmızı noktadan delinirse açıldığında delikler nasıl görünür?',folds,foldText,rows,cols,punch,options:uniq,answer,explanation:'Her kat açıldığında delik katlama çizgisinin öbür tarafına ayna gibi kopyalanır.'};
+  }
+
+  function cubeSvg(heights,size=240){
+    const rows=heights.length,cols=heights[0].length,sx=27,sy=14,ch=24,ox=size/2,oy=22;
+    const cubes=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)for(let z=0;z<heights[r][c];z++)cubes.push({r,c,z});
+    cubes.sort((a,b)=>(a.r+a.c)-(b.r+b.c)||a.z-b.z||a.r-b.r);
+    const poly=(pts,fill)=>`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${fill}" stroke="#536079" stroke-width="1.4" stroke-linejoin="round"/>`;
+    const shapes=cubes.map(({r,c,z})=>{const x=ox+(c-r)*sx,y=oy+(r+c)*sy-z*ch;const top=[[x,y],[x+sx,y+sy],[x,y+2*sy],[x-sx,y+sy]],left=[[x-sx,y+sy],[x,y+2*sy],[x,y+2*sy+ch],[x-sx,y+sy+ch]],right=[[x+sx,y+sy],[x,y+2*sy],[x,y+2*sy+ch],[x+sx,y+sy+ch]];return poly(left,'#c7d2fe')+poly(right,'#93a6ee')+poly(top,'#eef2ff')}).join('');
+    return `<svg width="${size}" height="${Math.max(170,size*.72)}" viewBox="0 0 ${size} ${Math.max(170,size*.72)}" aria-hidden="true">${shapes}</svg>`;
+  }
+  function occGrid(pattern){return `<div class="occ-grid">${Array.from({length:9},(_,k)=>`<i class="${pattern[k]?'on':''}"></i>`).join('')}</div>`;}
+  function makeCube(i){
+    const subtype=rnd()<0.52?'count':'top';
+    if(subtype==='count'){
+      const heights=Array.from({length:2},()=>Array.from({length:2},()=>ri(0,3)));if(heights.flat().every(x=>x===0))heights[0][0]=1;
+      const total=heights.flat().reduce((a,b)=>a+b,0);const d=[total+1,Math.max(1,total-1),total+2].map(String);const o=textOptions(String(total),d);
+      return {id:`Q${i}`,category:'Küp & Üstten Görünüm',type:'cube',subtype,prompt:'Bu yapıda toplam kaç küçük küp vardır?',heights,options:o.options,answer:o.answer,explanation:'Her sütundaki küpleri sayıp hepsini toplamak gerekiyordu.'};
+    }
+    const pattern=Array.from({length:9},()=>rnd()<0.55);if(!pattern.some(Boolean))pattern[4]=true;
+    const heights=[0,1,2].map(r=>[0,1,2].map(c=>pattern[r*3+c]?ri(1,2):0));
+    const correct=pattern.map(Boolean),flipH=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)flipH.push(correct[r*3+(2-c)]);
+    const flipV=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)flipV.push(correct[(2-r)*3+c]);
+    const altered=correct.slice();const changeIndex=ri(0,8);altered[changeIndex]=!altered[changeIndex];
+    const sig=a=>a.map(x=>x?1:0).join('');let opts=[correct,flipH,flipV,altered],uniq=[];for(const o of opts)if(!uniq.some(x=>sig(x)===sig(o)))uniq.push(o);while(uniq.length<4){const x=correct.slice();x[ri(0,8)]=!x[ri(0,8)];if(!uniq.some(y=>sig(y)===sig(x)))uniq.push(x)}shuffle(uniq);const answer=uniq.findIndex(x=>sig(x)===sig(correct));
+    return {id:`Q${i}`,category:'Küp & Üstten Görünüm',type:'cube',subtype,prompt:'Bu küp yapısına tam yukarıdan bakarsan hangi görüntüyü görürsün?',heights,options:uniq,answer,explanation:'Üstten görünümde yüksekliğe değil, zeminde hangi karelerin üzerinde en az bir küp olduğuna bakılır.'};
+  }
+
+  function outlinePath(type){
+    if(type==='arrow')return 'M16 41 H56 V25 L86 50 L56 75 V59 H16 Z';
+    if(type==='flag')return 'M28 18 V82 M30 22 H72 L62 38 L72 54 H30 Z';
+    if(type==='L')return 'M25 18 H45 V60 H78 V80 H25 Z';
+    return 'M22 22 H66 V43 H45 V63 H78 V82 H24 V43 H22 Z';
+  }
+  function outlineSvg(spec,size=82,shadow=false){
+    const fx=spec.flipX?-1:1,fy=spec.flipY?-1:1,fill=shadow?'#20293b':'none',sw=shadow?2:4;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50) rotate(${spec.angle||0}) scale(${fx} ${fy}) translate(-50 -50)"><path d="${outlinePath(spec.type)}" fill="${fill}" stroke="#20293b" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/></g></svg>`;
+  }
+  function compositeSvg(q,size=250){
+    const noise=q.noise.map(n=>`<line x1="${n.x1}" y1="${n.y1}" x2="${n.x2}" y2="${n.y2}" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>`).join('');
+    return `<svg width="${size}" height="${Math.round(size*.66)}" viewBox="0 0 300 200" aria-hidden="true"><rect x="4" y="4" width="292" height="192" rx="16" fill="#fff" stroke="#dce1ea" stroke-width="2"/><g transform="translate(150 100) rotate(${q.embedded.angle}) scale(1.35) translate(-50 -50)"><path d="${outlinePath(q.target.type)}" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>${noise}</svg>`;
+  }
+  function makeHidden(i){
+    const type=pick(DIR),angle=pick([0,90,180,270]),target={type,angle:0},embedded={type,angle};const noise=[];for(let k=0;k<ri(8,12);k++)noise.push({x1:ri(20,280),y1:ri(20,180),x2:ri(20,280),y2:ri(20,180)});
+    const correct={type,angle},distractors=[{type,angle:(angle+90)%360},{type,angle:(angle+180)%360},{type:pick(DIR.filter(t=>t!==type)),angle}];const o=shuffledOptions(correct,distractors);
+    return {id:`G${i}`,category:'Gizli Şekil',type:'hiddenShape',prompt:'Soldaki küçük şekil sağdaki karmaşık çizimin içinde gizlidir. İçeride hangi yönde duruyor?',target,embedded,noise,options:o.options,answer:o.answer,explanation:'Karmaşık çizgilerin içinden hedef şeklin köşe ve yön ilişkisini ayırmak gerekiyordu.'};
+  }
+  function makeShadow(i){
+    const spec={type:pick(DIR),color:pick(COLORS),angle:pick([0,90,180,270])};const correct={type:spec.type,angle:spec.angle};const distractors=[{type:spec.type,angle:(spec.angle+90)%360},{type:spec.type,angle:(spec.angle+180)%360},{type:pick(DIR.filter(t=>t!==spec.type)),angle:spec.angle}];const o=shuffledOptions(correct,distractors);
+    return {id:`H${i}`,category:'Gölge Eşleştirme',type:'shadow',prompt:'Bu cismin aynı yöndeki gölgesi hangisidir?',spec,options:o.options,answer:o.answer,explanation:'Gölge renksiz bir silüettir; şeklin çıkıntıları ve yönü değişmez.'};
+  }
+  function makeMatrix(i){
+    const mode=pick(['rowcol','latin']);let grid=[],correct,distractors;
+    if(mode==='rowcol'){
+      const types=shuffle(DIR.slice()).slice(0,3),colors=shuffle(COLORS.slice()).slice(0,3),angles=shuffle([0,90,180]).slice();
+      for(let r=0;r<3;r++)for(let c=0;c<3;c++)grid.push(r===2&&c===2?null:{type:types[r],color:colors[c],angle:angles[c]});
+      correct={type:types[2],color:colors[2],angle:angles[2]};distractors=[{...correct,color:colors[1]},{...correct,type:types[1]},{...correct,angle:angles[0]}];
+    }else{
+      const types=shuffle(BASIC.slice()).slice(0,3),colors=shuffle(COLORS.slice()).slice(0,3);
+      for(let r=0;r<3;r++)for(let c=0;c<3;c++){const k=(r+c)%3;grid.push(r===2&&c===2?null:{type:types[k],color:colors[(r+2*c)%3],angle:0})}
+      correct={type:types[1],color:colors[0],angle:0};distractors=[{type:types[0],color:colors[0],angle:0},{type:types[1],color:colors[1],angle:0},{type:types[2],color:colors[0],angle:0}];
+    }
+    const o=shuffledOptions(correct,distractors);
+    return {id:`X${i}`,category:'3×3 Matris',type:'matrix',prompt:'Satır ve sütunlardaki iki kuralı birlikte düşün. Soru işaretinin yerine hangisi gelmelidir?',grid,options:o.options,answer:o.answer,explanation:'Bu soruda tek bir özelliğe değil, satır ve sütunlarda birlikte değişen şekil, renk veya yön kuralına bakmak gerekiyordu.'};
+  }
+
+  function buildBank(){
+    let bank=[];
+    for(let i=1;i<=16;i++)bank.push(makeMemory(i));
+    for(let i=1;i<=16;i++)bank.push(makeRotation(i));
+    for(let i=1;i<=14;i++)bank.push(makeSymmetry(i));
+    for(let i=1;i<=16;i++)bank.push(makePattern(i));
+    for(let i=1;i<=14;i++)bank.push(makeCompletion(i));
+    for(let i=1;i<=14;i++)bank.push(makeNumber(i));
+    for(let i=1;i<=14;i++)bank.push(makeAnalogy(i));
+    for(let i=1;i<=14;i++)bank.push(makeSpatial(i));
+    for(let i=1;i<=16;i++)bank.push(makePaperFold(i));
+    for(let i=1;i<=18;i++)bank.push(makeCube(i));
+    for(let i=1;i<=16;i++)bank.push(makeHidden(i));
+    for(let i=1;i<=16;i++)bank.push(makeShadow(i));
+    for(let i=1;i<=16;i++)bank.push(makeMatrix(i));
+    return shuffle(bank);
+  }
+  function selectBalanced(bank,count){
+    if(count>=bank.length)return shuffle(bank.slice());
+    const groups={};bank.forEach(q=>(groups[q.category]??=[]).push(q));Object.values(groups).forEach(shuffle);
+    const cats=Object.keys(groups),chosen=[];let cursor=0;
+    while(chosen.length<count){const cat=cats[cursor%cats.length];if(groups[cat].length)chosen.push(groups[cat].pop());cursor++;if(cursor>10000)break;}
+    return shuffle(chosen);
+  }
+
+  // --------------------------
+  // Render
+  // --------------------------
+  const $=id=>document.getElementById(id);
+  const home=$('home'),exam=$('exam'),result=$('result'),promptEl=$('prompt'),stimulus=$('stimulus'),optionsEl=$('options'),feedback=$('feedback'),actions=$('actions');
+  let bank=[],questions=[],idx=0,score=0,answered=false,answers=[];
+  let memoryTimer=null;
+  let retryMode=false;
+
+  function renderStimulus(q){
+    const root=stimulus.querySelector('.stimulus-inner');
+    if(q.type==='memory'){
+      // İlk aşama: yalnızca 4 şekil görünür. Soru ve seçenekler gizlidir.
+      promptEl.style.display='none';
+      root.innerHTML=`<div class="memory-wrap"><div class="shape-row">${q.seq.map(s=>cardShape(s,'seq-card',62)).join('')}</div></div>`;
+      optionsEl.classList.add('hidden');
+      clearTimeout(memoryTimer);
+      memoryTimer=setTimeout(()=>{
+        root.innerHTML=`<div class="memory-shield"><div><div class="big">🧠</div><b>Şimdi hatırla</b></div></div>`;
+        promptEl.style.display='block';
+        promptEl.textContent=q.prompt;
+        optionsEl.classList.remove('hidden');
+      },q.memoryMs);
+      return;
+    }
+    promptEl.style.display='block';
+    optionsEl.classList.remove('hidden');
+    if(q.type==='rotation') root.innerHTML=`<div class="shape-row">${cardShape(q.spec)}</div>`;
+    if(q.type==='symmetry') root.innerHTML=`<div class="shape-row">${cardShape(q.spec)}<div class="arrow-step">${q.axis==='vertical'?'│ 🪞':'— 🪞'}</div></div>`;
+    if(q.type==='pattern') root.innerHTML=`<div class="shape-row">${q.seq.map(s=>cardShape(s,'seq-card',62)).join('')}<div class="seq-card" style="font-size:34px;font-weight:900;color:#5266c5">?</div></div>`;
+    if(q.type==='completion'){
+      root.innerHTML=`<div class="grid-3" style="grid-template-columns:repeat(2,92px);grid-template-rows:repeat(2,92px)">${q.grid.map((s,j)=>s?`<div class="grid-cell">${shapeSvg(s,62)}</div>`:`<div class="grid-cell missing">?</div>`).join('')}</div>`;
+    }
+    if(q.type==='number') root.innerHTML=`<div class="number-seq">${q.seq.map(n=>`<div class="num-chip">${n}</div>`).join('')}<div class="num-chip q">?</div></div>`;
+    if(q.type==='analogy') root.innerHTML=`<div class="analogy">${cardShape(q.A,'shape-card',62)}<div class="mark">→</div>${cardShape(q.B,'shape-card',62)}<div class="mark">:</div>${cardShape(q.C,'shape-card',62)}<div class="mark">→ ?</div></div>`;
+    if(q.type==='spatial') root.innerHTML=`<div class="path-box"><div class="path-grid">${Array.from({length:16},(_,k)=>{const r=Math.floor(k/4),c=k%4;return `<div class="path-cell ${r===q.start.r&&c===q.start.c?'start':''}">${r===q.start.r&&c===q.start.c?'★':''}</div>`}).join('')}</div><div><div style="font-size:13px;color:#6b7280;text-align:center;margin-bottom:4px">Hareketler</div><div class="moves">${q.moves.join(' ')}</div></div></div>`;
+    if(q.type==='paper') root.innerHTML=`<div class="paper-flow"><div class="fold-step">Başlangıç<br>⬜ Kâğıt</div>${q.foldText.map(t=>`<div class="arrow-step">→</div><div class="fold-step">${esc(t)}</div>`).join('')}<div class="arrow-step">→</div><div><div style="font-size:12px;color:#6b7280;text-align:center;margin-bottom:5px">Katlı kâğıt ve delik</div>${foldedPaper(q.rows,q.cols,q.punch)}</div></div>`;
+    if(q.type==='cube') root.innerHTML=`<div class="cube-wrap"><div>${cubeSvg(q.heights,q.subtype==='count'?240:260)}</div><div class="cube-note">${q.subtype==='count'?'Bazı küpler diğerlerinin üstünde olabilir. Görünen yüzler kadar görünmeyen destek küplerini de düşün.':'Tam yukarıdan bakınca yalnızca üzerinde en az bir küp bulunan zemin karelerini görürsün.'}</div></div>`;
+    if(q.type==='hiddenShape') root.innerHTML=`<div class="hidden-shape-wrap"><div class="target-box"><small>Aranan şekil</small>${outlineSvg(q.target,78,false)}</div><div class="composite-box">${compositeSvg(q,260)}</div></div>`;
+    if(q.type==='shadow') root.innerHTML=`<div class="shadow-card">${shapeSvg(q.spec,92)}</div>`;
+    if(q.type==='matrix') root.innerHTML=`<div><div class="grid-3">${q.grid.map(s=>s?`<div class="grid-cell">${shapeSvg(s,58)}</div>`:`<div class="grid-cell missing">?</div>`).join('')}</div><div class="matrix-note">Hem satırlara hem sütunlara bak.</div></div>`;
+  }
+
+  function optionHTML(q,opt,i){
+    let content='';
+    if(['memory','rotation','symmetry','pattern','completion','analogy','matrix'].includes(q.type)) content=shapeSvg(opt,72);
+    else if(q.type==='number' || (q.type==='cube'&&q.subtype==='count')) content=`<span style="font-size:28px;font-weight:900">${esc(opt)}</span>`;
+    else if(q.type==='spatial') content=`<div class="small-grid">${Array.from({length:16},(_,k)=>{const r=Math.floor(k/4),c=k%4;return `<i class="${r===opt.r&&c===opt.c?'end':''}"></i>`}).join('')}</div>`;
+    else if(q.type==='paper') content=paperPattern(opt);
+    else if(q.type==='cube'&&q.subtype==='top') content=occGrid(opt);
+    else if(q.type==='hiddenShape') content=outlineSvg(opt,76,false);
+    else if(q.type==='shadow') content=outlineSvg(opt,78,true);
+    return `<button class="option" data-i="${i}"><span class="badge">${letters[i]}</span>${content}</button>`;
+  }
+
+  function loadQuestion(){
+    clearTimeout(memoryTimer);answered=false;feedback.className='feedback hidden';actions.classList.add('hidden');optionsEl.innerHTML='';
+    const q=questions[idx];$('category').textContent=q.category;$('qnum').textContent=`${idx+1}. soru`;$('progressText').textContent=`Soru ${idx+1} / ${questions.length}`;$('scoreText').textContent=`Doğru: ${score}`;$('barFill').style.width=`${(idx/questions.length)*100}%`;promptEl.textContent=q.prompt;
+    renderStimulus(q);optionsEl.innerHTML=q.options.map((o,i)=>optionHTML(q,o,i)).join('');
+    optionsEl.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>choose(Number(btn.dataset.i))));
+  }
+
+  function choose(i){
+    if(answered)return; answered=true; clearTimeout(memoryTimer);
+    const q=questions[idx],correct=i===q.answer;if(correct)score++;
+    answers.push({q,chosen:i,correct,questionNo:idx+1});
+    const btns=[...optionsEl.querySelectorAll('.option')];
+    btns.forEach((b,j)=>{b.classList.add('disabled');b.disabled=true;if(j===q.answer)b.classList.add('correct');if(j===i&&!correct)b.classList.add('wrong');});
+    feedback.className=`feedback ${correct?'good':'bad'}`;feedback.innerHTML=`<b>${correct?'✓ Doğru':'✗ Tekrar düşünelim'}</b><br>${esc(q.explanation)}`;actions.classList.remove('hidden');$('scoreText').textContent=`Doğru: ${score}`;
+  }
+
+  function start(count){
+    retryMode=false;
+    seed=(Date.now() ^ (count*2654435761))>>>0;bank=buildBank();questions=selectBalanced(bank,count);idx=0;score=0;answers=[];
+    home.classList.add('hidden');result.classList.add('hidden');exam.classList.remove('hidden');loadQuestion();window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function next(){if(idx<questions.length-1){idx++;loadQuestion();window.scrollTo({top:0,behavior:'smooth'});}else finish();}
+  function finish(){
+    clearTimeout(memoryTimer);exam.classList.add('hidden');result.classList.remove('hidden');const pct=Math.round(score/questions.length*100);const wrongCount=questions.length-score;$('scorePct').textContent=pct+'%';$('scoreRing').style.setProperty('--deg',`${pct*3.6}deg`);
+    $('scoreRaw').textContent=`${pct}/100`;$('correctRaw').textContent=String(score);$('wrongRaw').textContent=String(wrongCount);
+    if(retryMode){
+      $('resultTitle').textContent=wrongCount===0?'Tüm yanlışlar düzeltildi!':'Yanlış tekrar sonucu';
+      $('resultSub').textContent=`Tekrar turunda ${questions.length} sorunun ${score} tanesi doğru yapıldı, ${wrongCount} soru hâlâ tekrar istiyor.`;
+    }else{
+      $('resultTitle').textContent=pct>=85?'Çok güçlü bir performans!':pct>=70?'İyi gidiyor!':pct>=50?'Güzel bir başlangıç':'Biraz daha pratikle hızla gelişir';
+      $('resultSub').textContent=`${questions.length} soruda ${score} doğru, ${wrongCount} yanlış.`;
+    }
+    const skillMap={
+      'Görsel Hafıza':'Bellek & Dikkat','Şekil Döndürme':'Uzamsal Düşünme','Ayna & Simetri':'Uzamsal Düşünme','Uzamsal Yön':'Uzamsal Düşünme','Kâğıt Katlama':'Uzamsal Düşünme','Küp & Üstten Görünüm':'Uzamsal Düşünme',
+      'Görsel Örüntü':'Mantık & Örüntü','Eksik Parça':'Mantık & Örüntü','Görsel Analoji':'Mantık & Örüntü','3×3 Matris':'Mantık & Örüntü','Sayı Örüntüsü':'Sayısal Akıl Yürütme','Gizli Şekil':'Görsel Ayırt Etme','Gölge Eşleştirme':'Görsel Ayırt Etme'};
+    const skills={};answers.forEach(a=>{const k=skillMap[a.q.category]||a.q.category;skills[k]??={n:0,c:0};skills[k].n++;if(a.correct)skills[k].c++;});
+    const skillRows=Object.entries(skills).map(([k,v])=>({k,p:Math.round(v.c/v.n*100),...v})).sort((a,b)=>b.p-a.p);
+    if(skillRows.length){const best=skillRows[0],focus=skillRows[skillRows.length-1];$('skillSummary').innerHTML=`<b>Beceri profili:</b> En güçlü alan <b>${esc(best.k)}</b> (%${best.p}); daha fazla pratik faydalı olabilecek alan <b>${esc(focus.k)}</b> (%${focus.p}).<div class="skill-grid">${skillRows.map(x=>`<div class="skill-chip"><span>${esc(x.k)}</span><span>%${x.p}</span></div>`).join('')}</div>`;}else $('skillSummary').innerHTML='';
+    const cats={};answers.forEach(a=>{cats[a.q.category]??={n:0,c:0};cats[a.q.category].n++;if(a.correct)cats[a.q.category].c++;});
+    $('stats').innerHTML=Object.entries(cats).sort((a,b)=>a[0].localeCompare(b[0],'tr')).map(([k,v])=>{const p=Math.round(v.c/v.n*100);return `<div class="stat"><div class="stat-head"><span>${esc(k)}</span><span>${v.c}/${v.n}</span></div><div class="mini-bar"><div style="width:${p}%"></div></div></div>`}).join('');
+    const wrongNow=answers.filter(a=>!a.correct).length;$('review').classList.add('hidden');$('review').innerHTML='';$('reviewBtn').textContent='Yanlışları incele';$('reviewBtn').classList.toggle('hidden',wrongNow===0);$('retryBtn').classList.toggle('hidden',wrongNow===0);window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function reviewStimulusHTML(q){
+    if(q.type==='memory') return `<div class="memory-wrap"><div class="shape-row">${q.seq.map(s=>cardShape(s,'seq-card',62)).join('')}</div></div>`;
+    if(q.type==='rotation') return `<div class="shape-row">${cardShape(q.spec)}</div>`;
+    if(q.type==='symmetry') return `<div class="shape-row">${cardShape(q.spec)}<div class="arrow-step">${q.axis==='vertical'?'│ 🪞':'— 🪞'}</div></div>`;
+    if(q.type==='pattern') return `<div class="shape-row">${q.seq.map(s=>cardShape(s,'seq-card',62)).join('')}<div class="seq-card" style="font-size:34px;font-weight:900;color:#5266c5">?</div></div>`;
+    if(q.type==='completion') return `<div class="grid-3" style="grid-template-columns:repeat(2,92px);grid-template-rows:repeat(2,92px)">${q.grid.map(s=>s?`<div class="grid-cell">${shapeSvg(s,62)}</div>`:`<div class="grid-cell missing">?</div>`).join('')}</div>`;
+    if(q.type==='number') return `<div class="number-seq">${q.seq.map(n=>`<div class="num-chip">${n}</div>`).join('')}<div class="num-chip q">?</div></div>`;
+    if(q.type==='analogy') return `<div class="analogy">${cardShape(q.A,'shape-card',62)}<div class="mark">→</div>${cardShape(q.B,'shape-card',62)}<div class="mark">:</div>${cardShape(q.C,'shape-card',62)}<div class="mark">→ ?</div></div>`;
+    if(q.type==='spatial') return `<div class="path-box"><div class="path-grid">${Array.from({length:16},(_,k)=>{const r=Math.floor(k/4),c=k%4;return `<div class="path-cell ${r===q.start.r&&c===q.start.c?'start':''}">${r===q.start.r&&c===q.start.c?'★':''}</div>`}).join('')}</div><div><div style="font-size:13px;color:#6b7280;text-align:center;margin-bottom:4px">Hareketler</div><div class="moves">${q.moves.join(' ')}</div></div></div>`;
+    if(q.type==='paper') return `<div class="paper-flow"><div class="fold-step">Başlangıç<br>⬜ Kâğıt</div>${q.foldText.map(t=>`<div class="arrow-step">→</div><div class="fold-step">${esc(t)}</div>`).join('')}<div class="arrow-step">→</div><div>${foldedPaper(q.rows,q.cols,q.punch)}</div></div>`;
+    if(q.type==='cube') return `<div class="cube-wrap"><div>${cubeSvg(q.heights,q.subtype==='count'?220:240)}</div></div>`;
+    if(q.type==='hiddenShape') return `<div class="hidden-shape-wrap"><div class="target-box"><small>Aranan şekil</small>${outlineSvg(q.target,72,false)}</div><div class="composite-box">${compositeSvg(q,230)}</div></div>`;
+    if(q.type==='shadow') return `<div class="shadow-card">${shapeSvg(q.spec,86)}</div>`;
+    if(q.type==='matrix') return `<div><div class="grid-3">${q.grid.map(s=>s?`<div class="grid-cell">${shapeSvg(s,58)}</div>`:`<div class="grid-cell missing">?</div>`).join('')}</div></div>`;
+    return '';
+  }
+  function reviewOptionHTML(q,opt,i,chosen){
+    let html=optionHTML(q,opt,i);
+    const cls=`option disabled${i===q.answer?' correct':''}${i===chosen&&i!==q.answer?' wrong':''}`;
+    html=html.replace('class="option"',`class="${cls}" disabled`);
+    return html;
+  }
+  function showReview(){
+    const r=$('review');
+    if(!r.classList.contains('hidden')){r.classList.add('hidden');$('reviewBtn').textContent='Yanlışları incele';return;}
+    const wrong=answers.filter(a=>!a.correct);
+    if(!wrong.length){r.innerHTML=`<div class="notice" style="margin-top:20px">Tüm sorular doğru 🎉</div>`;r.classList.remove('hidden');return;}
+    r.innerHTML=`<h3 class="review-heading">Yanlış yapılan ${wrong.length} soru</h3><div class="retry-banner">Her satıra dokunarak soruyu, verdiğin cevabı ve doğru cevabı görebilirsin. Yeşil doğru cevabı, kırmızı verdiğin yanlış cevabı gösterir.</div>${wrong.map((a,i)=>`<details class="review-question"><summary><span>${i+1}. ${esc(a.q.category)}</span><span style="font-size:12px;color:#6b7280">Soru ${a.questionNo}</span></summary><div class="review-body"><div class="review-prompt">${esc(a.q.prompt)}</div><div class="review-stimulus">${reviewStimulusHTML(a.q)}</div><div class="review-options">${a.q.options.map((o,j)=>reviewOptionHTML(a.q,o,j,a.chosen)).join('')}</div><div class="review-legend"><span><i class="legend-dot good"></i>Doğru cevap</span><span><i class="legend-dot bad"></i>Verdiğin cevap</span></div><div class="review-explanation"><b>Neden?</b> ${esc(a.q.explanation)}</div></div></details>`).join('')}`;
+    r.classList.remove('hidden');$('reviewBtn').textContent='Yanlışları gizle';
+    r.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function retryWrong(){
+    const wrongQs=answers.filter(a=>!a.correct).map(a=>clone(a.q));
+    if(!wrongQs.length)return;
+    retryMode=true;questions=wrongQs;idx=0;score=0;answers=[];
+    result.classList.add('hidden');exam.classList.remove('hidden');loadQuestion();window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function goHome(){clearTimeout(memoryTimer);exam.classList.add('hidden');result.classList.add('hidden');home.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+
+  document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>start(Number(b.dataset.count))));
+  $('nextBtn').addEventListener('click',next);$('quitBtn').addEventListener('click',goHome);$('homeBtn').addEventListener('click',goHome);$('reviewBtn').addEventListener('click',showReview);$('retryBtn').addEventListener('click',retryWrong);
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
